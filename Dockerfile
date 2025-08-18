@@ -1,15 +1,18 @@
-# Base image
-FROM python:3.9-slim
+# Use Node.js official image
+FROM node:18
 
-# Working directory
+# Set working directory
 WORKDIR /app
 
-# Copy requirements & install
-COPY requirements.txt .
-RUN pip install -r requirements.txt
+# Copy package.json and install deps
+COPY package*.json ./
+RUN npm install
 
-# Copy application
+# Copy source code
 COPY . .
 
-# Run app
-CMD ["python", "app.py"]
+# Expose port
+EXPOSE 3000
+
+# Start app
+CMD ["npm", "start"]
