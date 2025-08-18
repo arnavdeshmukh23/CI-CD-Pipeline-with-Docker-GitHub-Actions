@@ -30,11 +30,11 @@ jobs:
           039612849889.dkr.ecr.${{ secrets.AWS_REGION }}.amazonaws.com
 
       # Step 4: Build, Tag and Push Docker image
-      - name: Build, Tag, and Push image to ECR
-        run: |
-          IMAGE_URI=039612849889.dkr.ecr.${{ secrets.AWS_REGION }}.amazonaws.com/${{ secrets.ECR_REPOSITORY }}:latest
-          docker build -t $IMAGE_URI .
-          docker push $IMAGE_URI
+    - name: Build, Tag, and Push image to ECR
+      run: |
+        IMAGE_URI=039612849889.dkr.ecr.${{ secrets.AWS_REGION }}.amazonaws.com/${{ secrets.ECR_REPOSITORY }}:latest
+        docker build -t $IMAGE_URI .
+        docker push $IMAGE_URI
 
       # Step 5: Deploy on EC2
       - name: Deploy on EC2
